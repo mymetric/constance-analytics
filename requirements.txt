@@ -1,0 +1,8 @@
+streamlit==1.32.0
+pandas==2.2.0
+pandas-gbq==0.19.2
+google-cloud-bigquery==3.17.1
+prophet==1.1.5
+plotly==5.18.0
+numpy==1.26.3
+scipy==1.12.0 
