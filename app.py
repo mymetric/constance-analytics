@@ -28,6 +28,14 @@ from prophet import Prophet
 import numpy as np
 from scipy import stats
 
+# Ensure cmdstanpy is properly configured for Prophet
+# This is required for Prophet to work properly in production
+try:
+    import cmdstanpy
+except ImportError:
+    st.error("cmdstanpy não está instalado. Execute: pip install cmdstanpy")
+    st.stop()
+
 # Function to load data from BigQuery
 @st.cache_data(ttl=datetime.timedelta(hours=1))
 def load_data():
