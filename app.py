@@ -20,7 +20,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 import pandas as pd
-import pandas_gbq
 from google.cloud import bigquery
 from google.oauth2 import service_account
 import datetime
@@ -55,12 +54,8 @@ def load_data():
     order by event_date
     """
     
-    df = pandas_gbq.read_gbq(
-        query,
-        project_id="constance-421122",
-        credentials=credentials,
-        dialect='standard'
-    )
+    client = bigquery.Client(project="constance-421122", credentials=credentials)
+    df = client.query(query).to_dataframe()
     
     df['event_date'] = pd.to_datetime(df['event_date'])
     return df
